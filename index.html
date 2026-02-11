@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            overflow: visible;
+            border: 3px solid #ff6b8b;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #e63946;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: 'Brush Script MT', cursive;
+        }
+        
+        .subtitle {
+            color: #ff6b8b;
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            font-weight: bold;
+            font-family: 'Comic Sans MS', cursive;
+        }
+        
+        .heart {
+            color: #e63946;
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .buttons {
+            margin: 50px 0;
+            position: relative;
+            min-height: 200px;
+        }
+        
+        .btn {
+            padding: 18px 50px;
+            font-size: 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            position: absolute;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            font-family: 'Comic Sans MS', cursive;
+        }
+        
+        #yesBtn {
+            background: linear-gradient(to right, #ff6b8b, #ff8e53);
+            color: white;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            border: 3px solid white;
+        }
+        
+        #yesBtn:hover {
+            background: linear-gradient(to right, #ff8e53, #ff6b8b);
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        #noBtn {
+            background: linear-gradient(to right, #a8edea, #fed6e3);
+            color: #e63946;
+            border: 3px solid #e63946;
+            transition: left 0.5s, top 0.5s;
+            font-size: 1.8rem;
+            padding: 15px 40px;
+        }
+        
+        #noBtn:hover {
+            background: linear-gradient(to right, #fed6e3, #a8edea);
+        }
+        
+        .surprise {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            border-radius: 20px;
+            animation: fadeIn 1.5s;
+            border: 2px dashed #ff6b8b;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .surprise h2 {
+            color: #e63946;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            font-family: 'Brush Script MT', cursive;
+        }
+        
+        .surprise p {
+            font-size: 1.4rem;
+            color: #5a5a5a;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-family: 'Georgia', serif;
+        }
+        
+        .love-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .teddy {
+            font-size: 5rem;
+            animation: bounce 2s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        .love-emoji {
+            font-size: 5rem;
+            animation: spin 3s infinite linear;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .special-message {
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 8px solid #ff6b8b;
+            font-size: 1.3rem;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .special-message:before {
+            content: "💖";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: visible;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: #e63946;
+            font-size: 28px;
+            opacity: 0;
+            animation: float 6s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                top: 100%;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: -10%;
+                opacity: 0;
+                transform: translateX(30px) rotate(360deg);
+            }
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: #ff6b8b;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            font-family: 'Comic Sans MS', cursive;
+        }
+        
+        .amanda-name {
+            color: #e63946;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .container {
+                padding: 25px;
+                margin: 0;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.7rem;
+            }
+            
+            .surprise h2 {
+                font-size: 2.2rem;
+            }
+            
+            .surprise p {
+                font-size: 1.2rem;
+            }
+            
+            .teddy, .love-emoji {
+                font-size: 4rem;
+            }
+            
+            .buttons {
+                min-height: 150px;
+            }
+        }
+        
+        .love-text {
+            font-size: 1.5rem;
+            color: #e63946;
+            margin: 20px 0;
+            font-weight: bold;
+            animation: colorChange 3s infinite alternate;
+        }
+        
+        @keyframes colorChange {
+            0% { color: #e63946; }
+            100% { color: #ff6b8b; }
+        }
+        
+        .salem-name {
+            color: #457b9d;
+            font-weight: bold;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px #457b9d; }
+            100% { text-shadow: 0 0 15px #457b9d, 0 0 20px #a8edea; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts-container" id="heartsContainer"></div>
+        
+        <h1>Will You Be My Valentine?</h1>
+        <div class="subtitle">Amanda 💖💝</div>
+        
+        <div class="heart">💝</div>
+        
+        <div class="buttons">
+            <button class="btn" id="yesBtn">YES! 💖</button>
+            <button class="btn" id="noBtn">No 😢</button>
+        </div>
+        
+        <div class="surprise" id="surprise">
+            <h2>You have made me the most happiest person today! 💖</h2>
+            
+            <div class="love-section">
+                <div class="teddy">🧸</div>
+                <div class="love-emoji">💖</div>
+                <div class="teddy">🐻</div>
+            </div>
+            
+            <p>My dearest Amanda,</p>
+            <p>From the moment I met you, my world has been filled with colors I never knew existed. Your smile brightens my darkest days, your laughter is my favorite melody, and your love is the greatest gift I've ever received.</p>
+            
+            <p>You are the sunshine that warms my heart, the stars that light up my night, and the beautiful dream I never want to wake up from. Every moment with you feels like a beautiful story unfolding, and I want to keep writing that story with you forever.</p>
+            
+            <div class="special-message">
+                <strong>💌 My Love Promise to You 💌</strong><br><br>
+                • I promise to cherish you every single day<br>
+                • I promise to be your safe place in any storm<br>
+                • I promise to make you smile, always<br>
+                • I promise to love you more with each passing day<br>
+                • I promise that my heart belongs to you, now and forever
+            </div>
+            
+            <div class="love-text">
+                💕 You're my everything, Amanda 💕
+            </div>
+            
+            <p>You're not just my Valentine, you're my always. Thank you for saying YES and for being the amazing person you are!</p>
+            
+            <div class="love-section">
+                <div class="love-emoji" style="font-size: 4rem;">😍</div>
+                <div class="teddy" style="font-size: 4rem;">💘</div>
+                <div class="love-emoji" style="font-size: 4rem;">🥰</div>
+                <div class="teddy" style="font-size: 4rem;">💝</div>
+                <div class="love-emoji" style="font-size: 4rem;">💕</div>
+            </div>
+            
+            <p class="heart" style="font-size: 3.5rem; margin-top: 20px;">💖 Forever Yours 💖</p>
+            
+            <div class="love-text">
+                From your secret admirer, <span class="salem-name">Salem</span> ❤️
+            </div>
+        </div>
+        
+        <footer>
+            Coded by <span class="salem-name">Salem</span> for Someone Special named <span class="amanda-name">Amanda</span> 💖💝
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const surprise = document.getElementById('surprise');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const container = document.querySelector('.container');
+            
+            let isYesClicked = false;
+            let wanderingInterval;
+            
+            // Create floating hearts
+            function createHearts() {
+                for (let i = 0; i < 25; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 6 + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            createHearts();
+            
+            // Start wandering effect for No button
+            function startWandering() {
+                if (wanderingInterval) clearInterval(wanderingInterval);
+                
+                wanderingInterval = setInterval(() => {
+                    if (!isYesClicked) {
+                        moveNoButton();
+                    }
+                }, 1000);
+            }
+            
+            // Make the "No" button run away when hovered or clicked
+            noBtn.addEventListener('mouseover', function() {
+                moveNoButton();
+            });
+            
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveNoButton();
+                
+                // Create a "No" text that appears briefly
+                const noText = document.createElement('div');
+                noText.textContent = "Try to catch me! 😜";
+                noText.style.position = 'absolute';
+                noText.style.color = '#e63946';
+                noText.style.fontWeight = 'bold';
+                noText.style.fontSize = '1.3rem';
+                noText.style.top = (noBtn.offsetTop - 40) + 'px';
+                noText.style.left = (noBtn.offsetLeft + noBtn.offsetWidth/2) + 'px';
+                noText.style.transform = 'translateX(-50%)';
+                noText.style.zIndex = '100';
+                noText.style.fontFamily = 'Comic Sans MS, cursive';
+                noText.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+                noText.style.padding = '8px 15px';
+                noText.style.borderRadius = '20px';
+                noText.style.boxShadow = '0 3px 10px rgba(0,0,0,0.2)';
+                container.appendChild(noText);
+                
+                // Remove the text after 1.5 seconds
+                setTimeout(() => {
+                    noText.remove();
+                }, 1500);
+            });
+            
+            function moveNoButton() {
+                const containerWidth = container.clientWidth - noBtn.clientWidth - 50;
+                const containerHeight = container.clientHeight - noBtn.clientHeight - 50;
+                
+                // Generate random position within container bounds
+                const randomX = Math.floor(Math.random() * containerWidth);
+                const randomY = Math.floor(Math.random() * containerHeight);
+                
+                // Ensure the button doesn't go on top of Yes button
+                const yesBtnRect = yesBtn.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+                
+                let finalX = randomX;
+                let finalY = randomY;
+                
+                // Check if new position is too close to Yes button
+                const minDistance = 150;
+                const yesBtnCenterX = (yesBtnRect.left - containerRect.left) + yesBtn.offsetWidth/2;
+                const yesBtnCenterY = (yesBtnRect.top - containerRect.top) + yesBtn.offsetHeight/2;
+                
+                const distance = Math.sqrt(
+                    Math.pow(finalX - yesBtnCenterX, 2) + 
+                    Math.pow(finalY - yesBtnCenterY, 2)
+                );
+                
+                // If too close to Yes button, move it away
+                if (distance < minDistance) {
+                    const angle = Math.atan2(finalY - yesBtnCenterY, finalX - yesBtnCenterX);
+                    finalX = yesBtnCenterX + Math.cos(angle) * minDistance;
+                    finalY = yesBtnCenterY + Math.sin(angle) * minDistance;
+                    
+                    // Ensure within bounds
+                    finalX = Math.max(20, Math.min(containerWidth, finalX));
+                    finalY = Math.max(20, Math.min(containerHeight, finalY));
+                }
+                
+                // Apply the new position with smooth transition
+                noBtn.style.transition = 'left 0.5s ease-out, top 0.5s ease-out';
+                noBtn.style.left = finalX + 'px';
+                noBtn.style.top = finalY + 'px';
+                
+                // Change button color for fun
+                const colors = ['#fed6e3', '#a8edea', '#ffd6e7', '#c2f0fc'];
+                noBtn.style.background = `linear-gradient(to right, ${colors[Math.floor(Math.random() * colors.length)]}, ${colors[Math.floor(Math.random() * colors.length)]})`;
+            }
+            
+            // When "Yes" is clicked, show the surprise
+            yesBtn.addEventListener('click', function() {
+                isYesClicked = true;
+                clearInterval(wanderingInterval);
+                
+                // Hide the No button but keep it visible
+                noBtn.style.opacity = '0.5';
+                noBtn.style.cursor = 'default';
+                noBtn.style.pointerEvents = 'none';
+                
+                // Make Yes button bigger and celebratory
+                yesBtn.style.transform = 'translateX(-50%) scale(1.3)';
+                yesBtn.style.background = 'linear-gradient(to right, #ff8e53, #ff6b8b)';
+                yesBtn.innerHTML = 'YAY! SHE SAID YES! 💖🎉';
+                
+                // Show the surprise message after a brief delay
+                setTimeout(() => {
+                    // Show the surprise message
+                    surprise.style.display = 'block';
+                    
+                    // Scroll to show the surprise message
+                    surprise.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Create explosion of hearts and emojis
+                    createCelebrationExplosion();
+                    
+                    // Play celebration sound
+                    playCelebrationSound();
+                }, 800);
+            });
+            
+            function createCelebrationExplosion() {
+                const emojis = ['❤️', '💖', '💝', '💕', '💘', '🥰', '😍', '🎉', '🎊', '🧸', '🐻'];
+                
+                for (let i = 0; i < 60; i++) {
+                    const emoji = document.createElement('div');
+                    emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.position = 'absolute';
+                    emoji.style.fontSize = (Math.random() * 40 + 30) + 'px';
+                    emoji.style.left = 50 + '%';
+                    emoji.style.top = 50 + '%';
+                    emoji.style.zIndex = '5';
+                    emoji.style.opacity = '0';
+                    emoji.style.animation = `float ${2 + Math.random() * 3}s linear forwards`;
+                    
+                    // Random direction
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 3 + Math.random() * 4;
+                    
+                    emoji.style.setProperty('--angle', `${angle}rad`);
+                    emoji.style.setProperty('--velocity', `${velocity}`);
+                    
+                    heartsContainer.appendChild(emoji);
+                    
+                    // Remove emoji after animation
+                    setTimeout(() => {
+                        if (emoji.parentNode) {
+                            emoji.remove();
+                        }
+                    }, 5000);
+                }
+                
+                // Add CSS for explosion animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes float {
+                        0% {
+                            transform: translate(0, 0) rotate(0deg) scale(0);
+                            opacity: 1;
+                        }
+                        10% {
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translate(
+                                calc(cos(var(--angle)) * var(--velocity) * 100px),
+                                calc(sin(var(--angle)) * var(--velocity) * -100px)
+                            ) rotate(360deg) scale(1);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            function playCelebrationSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    
+                    // Play multiple notes for celebration
+                    for (let i = 0; i < 7; i++) {
+                        setTimeout(() => {
+                            const oscillator = audioContext.createOscillator();
+                            const gainNode = audioContext.createGain();
+                            
+                            oscillator.connect(gainNode);
+                            gainNode.connect(audioContext.destination);
+                            
+                            // Happy melody notes
+                            const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77];
+                            oscillator.frequency.setValueAtTime(notes[i % notes.length], audioContext.currentTime);
+                            
+                            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                            
+                            oscillator.start(audioContext.currentTime);
+                            oscillator.stop(audioContext.currentTime + 0.3);
+                        }, i * 100);
+                    }
+                } catch (e) {
+                    console.log("Audio not supported");
+                }
+            }
+            
+            // Initialize the "No" button position and start wandering
+            moveNoButton();
+            startWandering();
+        });
+    </script>
+</body>
+</html>
